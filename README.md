@@ -2,6 +2,14 @@
 
 A Claude Code plugin that scans your project for security vulnerabilities and helps you fix them.
 
+## Installation
+
+```bash
+/install security-checker
+```
+
+Or manually: copy this directory to your Claude Code plugins folder and run `/install` from the plugin directory.
+
 ## Supported Stacks
 
 - **JS/Node** — npm audit + semgrep
