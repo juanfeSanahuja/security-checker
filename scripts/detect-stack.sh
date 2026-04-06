@@ -12,10 +12,21 @@ OVERRIDE_STACK=""
 # Parse arguments
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --stack) OVERRIDE_STACK="$2"; shift 2 ;;
+    --stack)
+      if [[ $# -lt 2 ]]; then
+        echo '{"stacks": [], "override": false, "error": "--stack requires a value (js|java|php)."}'
+        exit 1
+      fi
+      OVERRIDE_STACK="$2"; shift 2 ;;
     *) PROJECT_DIR="$1"; shift ;;
   esac
 done
+
+# Validate project directory exists
+if [ ! -d "$PROJECT_DIR" ]; then
+  echo "{\"stacks\": [], \"override\": false, \"error\": \"Directory not found: $PROJECT_DIR\"}"
+  exit 1
+fi
 
 # Override mode: skip detection entirely
 if [ -n "$OVERRIDE_STACK" ]; then
