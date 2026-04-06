@@ -1,0 +1,5 @@
+{
+  "name": "security-checker",
+  "version": "1.0.0",
+  "description": "Claude Code plugin for security vulnerability analysis of JS, Java, and PHP/MySQL projects"
+}
