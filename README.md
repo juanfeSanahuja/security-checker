@@ -41,9 +41,13 @@ Then install from local path in Claude Code:
 | JS/Node | npm audit + semgrep (p/javascript) |
 | Java | semgrep (p/java) + OWASP Dependency-Check |
 | PHP/MySQL | semgrep (p/php) + phpcs + phpcs-security-audit |
-| Web server (optional) | nikto |
+| Web server (optional) | **OWASP ZAP** (spider + passive scan) + **nikto** (server-level) |
 
-Missing tools are installed automatically on first run.
+The web scan uses a **hybrid model**:
+- **OWASP ZAP** crawls the site from the entry URL, follows all links within the same domain, and runs a passive security scan on every page discovered (XSS, injection, auth issues, insecure headers, CSRF, etc.). Runs via Docker.
+- **Nikto** complements ZAP with server-level detection: outdated software versions, dangerous files, and server misconfigurations that ZAP doesn't cover.
+
+Missing tools are installed automatically on first run. Docker is required for the web scan.
 
 ## Commands
 
@@ -187,8 +191,9 @@ chmod +x .claude/hooks/pre-commit-security.sh
 - Claude Code (CLI or desktop app)
 - Python 3 (used internally by scan scripts for JSON parsing)
 - Internet access on first run (for auto-installing missing tools)
+- **Docker** (required only for web scanning with OWASP ZAP)
 
-The plugin auto-installs: `semgrep` (via pip), `phpcs` + `phpcs-security-audit` (via composer), `OWASP Dependency-Check` (via curl), `nikto` (via apt/brew).
+The plugin auto-installs: `semgrep` (via pip), `phpcs` + `phpcs-security-audit` (via composer), `OWASP Dependency-Check` (via curl), `nikto` (via apt/brew), `owasp/zap2docker-stable` (via docker pull).
 
 ---
 
