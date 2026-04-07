@@ -103,6 +103,20 @@ check_nikto() {
   fi
 }
 
+check_zap() {
+  if ! command -v docker &>/dev/null; then
+    add_result "owasp-zap" "failed" "Docker not found. Install Docker first: https://docs.docker.com/get-docker/ — ZAP runs as a Docker container."
+    return
+  fi
+  if docker image inspect owasp/zap2docker-stable &>/dev/null 2>&1; then
+    add_result "owasp-zap" "already_installed"
+  else
+    docker pull owasp/zap2docker-stable -q 2>/dev/null \
+      && add_result "owasp-zap" "installed" \
+      || add_result "owasp-zap" "failed" "docker pull owasp/zap2docker-stable failed. Check your internet connection."
+  fi
+}
+
 # Process each requested stack
 for stack in "$@"; do
   case "$stack" in
@@ -120,6 +134,7 @@ for stack in "$@"; do
       check_phpcs_security_audit
       ;;
     web)
+      check_zap
       check_nikto
       ;;
     *)
